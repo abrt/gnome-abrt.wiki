@@ -1,3 +1,1 @@
-A GNOME application allows users to browse through detected problems and provides them with convenient way for managing these problems.
-
-![Sytem problems browser](http://jfilak.fedorapeople.org/media/gnome-abrt.png)
+Hi! Please continue to the [main ABRT wiki](https://github.com/abrt/abrt/wiki/gnome-abrt).
