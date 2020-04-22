@@ -4,5 +4,8 @@
     * `z = z + 1` for __bug-fix__ releases (no changes besides bug fixes)
 2. Run `git push <remote>` and `git push <remote> <new-version>`
 3. Publish a new release for the tag in https://github.com/abrt/gnome-abrt/releases/new
-4. Write a short overview in https://github.com/abrt/abrt.github.io/
-    * Unless there really is nothing interesting
+4. Packit-as-a-Service should create a PR in dist-git (https://src.fedoraproject.org/rpms/gnome-abrt) for all active branches, review and merge them
+5. Build packages for Fedora:  
+    `$ packit build --dist-git-branch f31,f32,master` (update branch names as needed)
+6. Create an update in Bodhi:  
+    `$ packit create-update --dist-git-branch f31,f32,master …` (update branch names and pass other arguments as needed, e.g. `--update-notes` and `--update-type`)
