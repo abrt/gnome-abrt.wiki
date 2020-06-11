@@ -6,8 +6,8 @@
 3. Run `git push <remote> <new-version>` to push the new version tag
     * A new tag being pushed triggers [a GitHub Actions workflow](https://github.com/abrt/gnome-abrt/actions), resulting in [a new release](https://github.com/abrt/gnome-abrt/releases) being created
         * A new release being created triggers a [Packit-as-a-Service](https://github.com/packit-service/packit-service) job, resulting in pull requests being created in [dist-git](https://src.fedoraproject.org/rpms/gnome-abrt) for all active branches - review and merge them
-5. Build packages for Fedora:  
+4. Build packages for Fedora:  
     `$ packit build --dist-git-branch=fedora-all`
     * If there’s need to build in a side tag, then `packit build` also accepts `--koji-target`; pass the tag name you get from e.g. `fedpkg request-side-tag --base-tag=f32-build` (the base tag will vary for each Fedora version)
-6. Create an update in Bodhi:  
+5. Create an update in Bodhi:  
     `$ packit create-update --dist-git-branch=fedora-all …` (pass other arguments as needed, e.g. `--update-notes` and `--update-type`)
